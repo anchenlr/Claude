@@ -12,6 +12,37 @@ Where a stage includes something we tried and replaced, it's marked
 
 ---
 
+## At a glance
+
+Timing is counted back from the summit start (9.0: **Mon 2 Nov**). The
+speaker deadlines on the hub were: basic info **~5 weeks out** (30 Sep),
+PowerPack **3 weeks out** (12 Oct), presentation **~2 weeks out** (20 Oct),
+promo period **~2 weeks out → summit end** (20 Oct – 6 Nov).
+
+| # | When (vs summit) | Hub sections that appear or change | What it needs |
+|---|---|---|---|
+| 1 | ~7 weeks out | **All main sections appear:** Do this next, Your details, Your open items, Your checklist (8 items), Key dates, Presentation guidance, PowerPack, Spread the word, Everything in one place, "couldn't find your hub". Buttons are placeholders. | **Fields:** Speaker Info basics + 8 `Hub - *` checkboxes. **Make:** new Get Data + Update Checklist webhooks. |
+| 2 | ~7 weeks out | Section nav pill bar added; brand polish everywhere. | Nothing. |
+| 3 | ~7 weeks out | Spread the word + Everything in one place: swipe copy, graphics and schedule show "coming soon". Presentation guidance moves onto the page. | **Hub Settings:** new table + record with Email Swipe Copy, Social Swipe Copy, Speaker Graphics, Summit Schedule links. **Make:** Get Data reads Hub Settings. |
+| 4 | ~7 weeks out | Your details + Do this next: "Update my details" goes to the real form. | Fillout speaker form. **Make:** fresh Get Data (v2) webhook. |
+| 5 | ~7 weeks out | Your open items: basic info + PowerPack status worked out on the page. PowerPack: rules, guide link, full pricing. | **Make:** Get Data returns the PowerPack contribution fields. PowerPack guide doc. |
+| 6 | ~7 weeks out | Spread the word: 50/40 commission + ThriveCart signup button. | ThriveCart affiliate program + API token. **Make:** new Push ThriveCart Commission scenario. |
+| 7 | ~7 weeks out | Key dates: calendar download. Checklist: community link under "Your setup". | Facebook community link. |
+| 8 | ~7 weeks out | Your details + Do this next: edit link reopens the speaker's own row. | **Fields:** Fillout Update Link formula. Fillout set to Update record. **Make:** Get Data returns it. |
+| 9 | ~6½ weeks out | Do this next, Your open items, Everything in one place: presentation and PowerPack buttons go to real forms. | Presentation submission page + Presentation Material table. PowerPack Fillout form. **Fields:** Fillout PowerPack Link formula. **Make:** Get Data returns it + presentation lookups. |
+| 10 | ~6½ weeks out | Spread the word: 50% only shows once verified. | **Fields:** Verified - PowerPack Contribution. **Make:** Get Data returns it. |
+| 11 | 6 weeks out | No hub change — the hub email goes out. | **Fields:** Speaker Hub Link formula, Hub Link Status, First/Last Name (+ Clean). ActiveCampaign field, tag, list, automation. **Make:** new Send Speaker Hub Link scenario. |
+| 12 | ~6 weeks out | Checklist wording; Your open items, Do this next, PowerPack: opted-out speakers stop getting reminders. | **Fields:** PowerPack - Not Contributing. **Make:** Get Data returns it. |
+| 13 | ~2½ → 2 weeks out | **New section:** Your presentation & live Q&A schedule. Do this next: confirm Q&A time, then a promo-period state. Checklist: Q&A confirm item. Spread the word: promo resource cards, promo toolkit, branding folder. | **Fields:** Time Slot filled for everyone, `Hub - Confirmed Live Q&A Time`, `Hub - Single Live Session`, `Hub - Not Doing Live Q&A`. **Hub Settings:** Promo Toolkit Doc Link. **Make:** Get Data returns the new fields; Update Checklist allows the new checkbox. Separate promo toolkit page. |
+| 14 | 2 days out | Live Q&A section: StreamYard guest link. Checklist: "Redeem your free PowerPack" item. | **Fields:** Live Guest Link, `Hub - Redeemed PowerPack`. Speaker PowerPack coupon. **Make:** Get Data returns both; Update Checklist allows the new checkbox. |
+
+**How sure is the Make column?** The page changes and dates come straight
+from the commits. Make doesn't keep version history in git, so the Make
+changes are worked out from what the page started reading at each stage.
+The end result is confirmed against the live scenarios.
+
+---
+
 ## Stage 1 — Page skeleton + checklist backend (Sept 15)
 Commit `48ae8bb`
 
